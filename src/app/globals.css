@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ink font-sans antialiased; overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+  ::selection { background: #dce8dc; }
+  :focus-visible { outline: 3px solid #7DB83A; outline-offset: 2px; border-radius: 6px; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 h-12 text-[15px] font-semibold transition duration-200 whitespace-nowrap select-none; }
+  .btn-primary { @apply btn bg-forest text-white hover:bg-forest-600 active:scale-[.98] shadow-[0_10px_24px_-12px_rgba(30,74,43,.7)]; }
+  .btn-light { @apply btn bg-white text-forest hover:bg-forest-50 active:scale-[.98]; }
+  .btn-ghost { @apply btn border border-ink/15 text-ink hover:border-forest hover:text-forest bg-transparent; }
+  .btn-ghost-light { @apply btn border border-white/40 text-white hover:bg-white/10; }
+  .btn-wa { @apply btn bg-[#25D366] text-[#0b3d1f] hover:brightness-95 active:scale-[.98]; }
+  .eyebrow { @apply inline-flex items-center gap-2 text-sm font-semibold text-forest-600; }
+  .eyebrow::before { content: ""; @apply block w-6 h-px bg-current; }
+  .h2 { @apply font-display text-[30px] leading-[1.1] md:text-[44px] font-extrabold tracking-[-0.02em]; }
+  .lead { @apply text-ink-soft text-[17px] leading-relaxed max-w-[60ch]; }
+  .section { @apply py-20 md:py-28; }
+  .field { @apply w-full h-12 rounded-xl border border-ink/15 bg-white px-4 text-[16px] text-ink placeholder:text-ink-mute transition focus:border-forest focus:outline-none focus:ring-4 focus:ring-forest/10; }
+  .field-error { @apply border-red-500 focus:border-red-500 focus:ring-red-500/10; }
+  .label { @apply block text-sm font-semibold text-ink mb-1.5; }
+}
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Fine paper grain for kraft surfaces */
+.paper-grain { background-image: radial-gradient(rgba(122,85,48,.08) 1px, transparent 1px); background-size: 5px 5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
